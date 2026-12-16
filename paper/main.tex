@@ -1,0 +1,966 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=30mm,top=27mm,bottom=28mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=.89]{helvet}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{ink}{HTML}{101010}
+\definecolor{charcoal}{HTML}{262626}
+\definecolor{slate}{HTML}{474747}
+\hypersetup{pdftitle={Large simple primes in elliptic denominators},
+ pdfauthor={Mack Grenfell},pdfsubject={Orders of reduction on rational elliptic curves},
+ linkcolor=charcoal,citecolor=charcoal,urlcolor=charcoal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Large simple primes in elliptic denominators}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\newtheoremstyle{paper}{8pt}{8pt}{\itshape}{}{\color{charcoal}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\fa}{\mathfrak a}
+\newcommand{\fb}{\mathfrak b}
+\newcommand{\fq}{\mathfrak q}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\hh}{\widehat h}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\acroot}{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=8000\clubpenalty=8000\raggedbottom
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\linespread{1.065}\begin{document}
+\color{ink}\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+\renewcommand{\sfdefault}{lmss}
+{\fontsize{23}{27}\selectfont\bfseries\color[HTML]{111111}Large simple primes in\\elliptic denominators\par}
+\vspace{8pt}
+{\large Mack Grenfell\hfill{\normalsize 16 December 2026}\par}
+\endgroup\vspace{10pt}
+\noindent
+\begingroup\small\textbf{Abstract.}
+On a scaling-minimal integral short Weierstrass equation over $\Q$,
+let $P$ be a rational point of infinite order. Write $B_n^2$ for the
+reduced denominator of $x(nP)$. We study primes that first occur
+at $n$ and divide $B_n$ exactly once. At every sufficiently large
+square or cube index, primes above $n^{5/2-\eps}$ or $n^{8/3-\eps}$,
+respectively, carry asymptotically the full primitive logarithmic weight,
+uniformly in the curve and point. For any $F(n)\to\infty$ with
+$F(n)=n^{o(1)}$, the cutoff $n^2F(n)$ works on one density-one set
+for all curves and points. For fixed rational $j$ we obtain
+$n^{3-\eps}$ at almost every index, and for complex multiplication
+at every large index. In the latter case ordinary primes above
+$n^{4-\eps}$ carry a prescribed share on suitable progressions.
+We use three results of Alpöge, Anonymous and Claude.\par\endgroup
+
+\section{A common set of indices}
+Take a nonsingular curve $E:y^2=x^3+Ax+B$ over $\Q$, with $A,B\in\Z$
+and no prime $p$ satisfying both $p^4\mid A$ and $p^6\mid B$.
+Write $\Delta=-16(4A^3+27B^2)$. For a nontorsion $P\in E(\Q)$ put
+\[
+ x(nP)=a_n/B_n^2,\qquad (a_n,B_n)=1,\quad B_n>0,\qquad
+ H=\hh(P)=\tfrac12\lim_{k\to\infty}4^{-k}h(x(2^kP)).
+\]
+Here $h$ is absolute logarithmic height. We count a prime if $p\nmid6\Delta$,
+the reduction of $P$ has order $n$ and $v_p(B_n)=1$.
+Thus $p$ first occurs at $n$ and its exponent in the denominator of
+$x(nP)$ is two. Let $S_n$ be the sum of $\log p$ over these primes
+and $S_n(p>X)$ its restriction. Denote Jordan's totient by
+$J_2(n)=n^2\prod_{\ell\mid n}(1-\ell^{-2})$.
+Throughout, $\eps>0$ is fixed. The external results and their precise
+roles are recorded in Section~\ref{sec:inputs}.
+
+\begin{theorem}\label{thm:main}
+Fix $j\in\Q$ and $0<\eps<1$. Outside at most $N^{1-\eps+o(1)}$ integers
+$n\in[N,2N)$, uniformly over all $E$ with $j(E)=j$ and all such $P$,
+\[
+ S_n(p>n^{3-\eps})=(1+o(1))J_2(n)H .
+\]
+There is also a single set of indices, independent of $j$ and $\eps$,
+on which this holds for each fixed $j,\eps$ as $n\to\infty$. The omitted indices have
+finite reciprocal sum.
+
+For non-CM $j$ and each positive $G(n)\to\infty$, the same asymptotic
+holds on a set of natural density one depending on $j,G$ with cutoff
+$n^3/((\log\log n)^{5/2}G(n))$.
+\end{theorem}
+
+\noindent
+In all three statements one may choose the curve and point after
+seeing a retained index. Theorem~\ref{thm:divisor} allows even $j$ to vary. For $0<\alpha<1$, at indices with a divisor
+$n^{\alpha+o(1)}$ it gives the cutoff $n^{\min(2+\alpha,4-2\alpha)-\eps}$
+with no exceptional indices.
+Corollary~\ref{cor:all} gives $n^{12/5-\eps}$ on a set of density
+$1+\log(4/5)$ simultaneously for all curves.
+
+\newpage
+\section{Two scales for complex multiplication}
+At good primes $p>3$ an elliptic curve has either ordinary or
+supersingular reduction. Use superscripts $\mathrm{ord}$ and $\mathrm{ss}$
+for these restrictions. In this section $j$ is a fixed rational CM
+invariant, $K$ is its imaginary quadratic field, and $f$ is the conductor
+of its endomorphism order in $\OO_K$. These results use only the cubic inequality among the three inputs.
+
+\begin{theorem}\label{thm:cm}
+For every positive $G(n)\to\infty$, uniformly in $E,P$ at this $j$,
+\[
+ S_n^{\mathrm{ord}}\left(p>\frac{n^4 H}{(\log n)^{G(n)}}\right)
+ +S_n^{\mathrm{ss}}\left(p>\frac{n^2\varphi(n)H}{G(n)}\right)
+  =(1+o(1))J_2(n)H .
+\]
+For each such $G$ there is a set of natural density one independent
+of $E,P$ on which both cutoffs may be replaced by
+$n^4H/G(n)$ and $n^3H/G(n)$, respectively.
+In particular the first conclusion of Theorem~\ref{thm:main} holds
+at every sufficiently large $n$.
+\end{theorem}
+
+\begin{theorem}\label{thm:force}
+For $G$ as above, let $D$ be a fixed squarefree product of odd primes split in $K$ and
+coprime to $f$. As $n$ tends to infinity through multiples of $D$,
+\[
+ S_n^{\mathrm{ord}}\left(p>\frac{n^4H}{(\log n)^{G(n)}}\right)
+ \ \ge\ \left(1-\prod_{\ell\mid D}\frac{\ell-1}{\ell+1}-o(1)\right)J_2(n)H .
+\]
+For every $\delta>0$ one can choose $D$ so that the displayed proportion
+exceeds $1-\delta$ for every sufficiently large multiple, uniformly in $E,P$.
+\end{theorem}
+
+\noindent
+For example, at $j=1728$ the prime $5$ splits in $\Q(i)$.
+Taking $D=5$ and $G(n)=\log\log(3n)$ gives, at every sufficiently
+large multiple of five, at least
+$1/3-o(1)$ of the main term above $n^{4-\eps}$.
+
+\subsection*{Comparison with prior work}
+Streng~\cite[Proposition 1.3]{Str} gives the Jordan main term with
+multiplicities for fixed data. Yaroslav~\cite[Theorem 1 and Corollary 2]{Ya}
+gives $S_n\sim J_2(n)H$ uniformly under bounded-degree truncated Vojta,
+with translate zero and $S=\{2,3\}$. We rederive this to impose size
+cuts. K\"uhn and M\"uller~\cite[Conjecture 1.1 and Theorem 1.3]{KM}
+deduce a fixed-curve radical estimate from uniform $abc$ over number
+fields. Akbary and Yazdani~\cite[Theorem 1.9]{AY} obtain the cubic
+exponent for the largest factor for fixed data at $j=0,1728$ under
+rational $abc$. The uniform primitive divisor theorem of~\cite{AAC}
+gives existence without a size cut.
+
+For fixed CM data, under the respective height hypotheses of
+Sections 10--11, Pineda Montoya~\cite{PM} proves
+exact-ideal weights, quartic-scale witnesses and results on prescribed
+multiples, including simultaneous bounds as the torsion level varies.
+Section~\ref{sec:force} discusses the overlap. Our CM estimates control
+the aggregate ordinary weight below a single cutoff at each index,
+uniformly in the twist and point.
+
+\newpage
+\section{A uniform denominator estimate}\label{sec:mass}
+Write $L=\log\max(2,|A|,|B|)$ and $F(a,b)=a^3+Aab^2+Bb^3$.
+The uniform polynomial radical theorem of Alpöge, Anonymous and
+Claude~\cite[project 05]{AAC} gives the following inequality for
+all nonsingular integral short cubics, without a minimality restriction.
+For every $0<\eta<1$ and coprime integers $a,b$ with $bF(a,b)\ne0$,
+\begin{equation}\tag{H}\label{eq:hyp}
+ (2-\eta)\log\max(|a|,|b|)
+ \le \log\rad |bF(a,b)|+C_\eta L .
+\end{equation}
+Here $C_\eta$ depends only on $\eta$. The radical counts each prime
+once. Section~\ref{sec:inputs} gives the specialization with constants.
+The qualitative bound follows also from OpenAI~\cite[Theorem B]{OAI}
+applied over $\Q$ to the squarefree quartic $YF(X,Y)$. Its coefficient
+of $X^3Y$ is one, so both form and argument are primitive.
+
+\begin{lemma}\label{lem:height}
+We have $L\ll H$ with an absolute constant.
+For any algebraic point $Q\ne O$ one has
+$h(x(Q))=2\hh(Q)+O(L)$.
+\end{lemma}
+\begin{proof}
+For $X^3-X$ in~\eqref{eq:hyp} use $a=u$, $b=v$ with $u,v$ positive and coprime.
+Removing $|u-v|\le\max(u,v)$ from the radical gives the rational
+$abc$ inequality for $u+v$ with arbitrary positive loss in the
+exponent. The case $u=v$ is immediate.
+
+Let $U=\max(|4A^3|,|27B^2|)$ and $R=\rad|4A^3+27B^2|$.
+For $AB\ne0$, $g=\gcd(4A^3,27B^2)$ divides $R^{13}$ by the
+scaling assumption, also at 2 and 3. Apply rational $abc$ after
+division by $g$ and rearrangement of signs. Since
+$\rad|AB|\le U^{5/6}$, taking $\eta=1/11$ for exponent $11/10$ gives
+\[
+ U\ll g(6R U^{5/6})^{11/10},\qquad L\ll 1+\log R.
+\]
+If a coefficient vanishes the latter bound follows directly from
+scaling minimality. Outside 2 and 3 the model is minimal since
+$c_4=-48A$, $c_6=-864B$. Thus $R\le6\rad|\Delta_{\min}|$.
+Also $\log|\Delta_{\min}|\ll L$, so the Szpiro ratio using the
+radical of the minimal discriminant is bounded when the latter exceeds
+one. The conductor contains every prime of bad reduction, so the conductor version of the ratio is bounded as well. The Hindry--Silverman bound in the form of \cite[Theorem 2]{Sil} gives $H\gg\log|\Delta_{\min}|$.
+For bounded minimal discriminant the bound on $L$ leaves finitely
+many models. Northcott's theorem gives a uniform positive lower bound there.
+
+For the height comparison, duplication on the $x$-line is given by
+the homogenizations to degree four of
+$x^4-2Ax^2-8Bx+A^2$ and $4(x^3+Ax+B)$. Their coefficients and
+nonzero resultant have logarithmic size $O(L)$. The resultant identity
+and the triangle inequality bound the height change from four times
+the original height by $O(L)$. Telescoping proves the comparison,
+using the point at infinity on the projective line if needed.
+\end{proof}
+
+\newpage
+\begin{proposition}\label{prop:mass}
+Uniformly over all $E,P$ and $0<\eta<1$,
+\[
+ S_n=J_2(n)H+O\big((\eta n^2+(1+C_\eta)\tau(n))H\big)
+      =(1+o(1))J_2(n)H .
+\]
+Here $\tau$ counts divisors and the first implied constant is absolute.
+\end{proposition}
+\begin{proof}
+Put $x(nP)=a/b^2$, $y(nP)=c/b^3$ in lowest terms, so
+$F(a,b^2)=c^2\ne0$. With $M=\max(|a|,b^2)$, the argument in
+\cite[project 05, \texttt{HdiscDen}]{AAC}, keeping $\eta$ variable, gives
+\[
+ (2-\eta)\log M\le\log\rad(b^2c^2)+C_\eta L
+  \le\log\rad b+\tfrac32\log M+O((1+C_\eta)L).
+\]
+Since $\log b\le(\log M)/2$, Lemma~\ref{lem:height} shows that both
+$\log b$ and $\log\rad b$ equal $n^2H$ with error
+$O((\eta n^2+1+C_\eta)H)$. The weight with multiplicities at primes
+occurring twice or more is at most $2\log(b/\rad b)$. Removing primes
+dividing $6\Delta$ from the radical costs $O(L)$.
+
+At every remaining prime $p$, $p\mid B_n$ exactly when $nP$ reduces
+to the origin. Thus the restricted radical sum is the divisor sum of the
+weights for exact orders, counted once regardless of depth. M\"obius
+inversion gives the asserted main term since
+$\sum_{a\mid n}\mu(a)(n/a)^2=J_2(n)$, with error as stated since
+$\sum_{a\mid n}(n/a)^2\le\zeta(2)n^2$. Discarding higher powers at the
+final index costs at most the previous bound. Use $J_2(n)\ge n^2/\zeta(2)$
+and let $\eta$ decrease after taking $n$ large.
+\end{proof}
+
+\noindent
+For the quantitative version of~\eqref{eq:hyp} in~\cite{AAC}, take
+$\eta=1/(t+1)$ and $C_\eta=9T_3(4+20000(t+2))$, with $T_0(x)=x$,
+$T_{i+1}(x)=2^{T_i(x)}$. Choosing $t=\lfloor10^{-5}\log\log\log n\rfloor$
+makes $C_\eta=n^{o(1)}$, giving relative error $O(1/\log\log\log n)$.
+
+\section{Counting possible orders}\label{sec:count}
+For $p>3$ let $\mathcal M_j(p)$ be the set of group sizes over $\F_p$
+at the reduction of $j$, empty if $j$ is not $p$-integral.
+There are at most six. Twists are parametrized by square classes,
+or by fourth or sixth power classes at $1728$ or $0$. Put
+\[
+ U_j(n,X)=\sum_{3<p\le X}\log p\,
+   \mathbf 1_{\{n\mid m\text{ for some }m\in\mathcal M_j(p)\}},
+\]
+where $p$ runs through primes. This single sum dominates
+$S_n(p\le X)$ simultaneously for the whole family. Hasse's bound gives
+$m\le4p$. By the divisor bound, for every $N$ and $X\ge3$,
+\[
+ \sum_{N\le n<2N}U_j(n,X)
+ \le 6\sum_{3<p\le X}\log p\max_{m\le 4X}\tau(m)\ll X^{1+o(1)}
+ .
+\]
+
+Take $X=(2N)^{3-\eps}$. At most $N^{1-\eps+o(1)}$ indices have
+$U_j(n,X)>N^2/\log N$. Lemma~\ref{lem:height} gives $H\gg1$,
+so Proposition~\ref{prop:mass} proves the first assertion of
+Theorem~\ref{thm:main}. In fact, for an arbitrary list of $r_N$ rational
+invariants in each block the same conclusion holds with
+$r_N N^{1-\eps+o(1)}$ exceptions by a union bound. For example the list
+can include all reduced fractions with numerator and denominator
+bounded in absolute value by $N^a$ whenever $2a<\eps$.
+
+\newpage
+For the common set, on each dyadic block include all reduced fractions
+of numerator and denominator bounded in absolute value by $\log N$.
+With $T(y)=\max_{a\le y}\tau(a)$ take
+\[
+ X_N=\frac{N^3}{T(32N^3)(\log N)^6}=N^{3-o(1)}.
+\]
+The total possible weight over the list and block is
+$O((\log N)^2 X_N T(32N^3))$. Delete indices where any entry costs
+more than $N^2/\log N$. This removes $O(N/(\log N)^3)$ indices,
+so their reciprocal sum converges. Each fixed $j$ eventually occurs,
+and $X_N>(2N)^{3-\eps}$ eventually for every fixed $\eps>0$.
+
+\subsection*{Divisors in a short multiplicative interval}
+Let $D(m)=\sup_u\#\{d\mid m:e^u<d\le e^{u+1}\}$ be the
+Erd\H{o}s--Hooley function. Where Pollack~\cite[Theorem 1.3]{Pollack} estimates the mean divisor
+count, we need only the concentration in one interval.
+We give the details because dependencies at the small division primes
+can prevent a direct use of a multiplicative density.
+
+\begin{proposition}\label{prop:delta}
+Let $E_0/\Q$ be fixed without CM. For either sign, writing $a_p=p+1-\#E_0(\F_p)$ at good primes,
+\[
+ \sum_{p\le x}^{\rm good}D(p+1\pm a_p)
+  \ll_{E_0} \frac{x}{\log x}(\log\log x)^{5/2}\qquad(x\ge 16).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\rho$ be the adelic representation. By Serre's open image
+theorem~\cite{Ser}, its image is the full inverse image of its reduction
+modulo some fixed $b$. Partition good primes away from $b$ according
+to a conjugacy class $C$ at level $b$. Condition Haar probability on
+that class. For $m_p=p+1\pm a_p$ let $q(d)$ be the conditional probability
+that $\det(1\pm g)$ vanishes modulo $d$. This is multiplicative.
+Indeed, first fix one representative modulo $b$. Its lifts are a product
+of local cosets. The local probabilities do not change on conjugating
+that representative, so averaging over $C$ preserves their product.
+
+For $\ell\nmid b$ the local distribution is uniform in $\GL_2(\Z_\ell)$.
+Counting nonzero fixed vectors over $\F_\ell$ gives
+$q(\ell)=\ell^{-1}+O(\ell^{-2})$. The mean number is one by
+transitivity, and a nontrivial fixed space has $\ell-1$ nonzero
+vectors except at the identity, of probability $1/|\GL_2(\F_\ell)|$.
+The sign is immaterial. For all $a\ge1$,
+\begin{equation}\label{eq:local}
+ q(\ell^a)\le (1+O(1/\ell))\ell^{-a}\quad(\ell\nmid b),
+ \qquad q(\ell^a)\ll_b \ell^{-a}\quad(\ell\mid b).
+\end{equation}
+For a uniform additive matrix, translate by the identity and
+condition on the minimum valuation $r$ in its first row. For $r<a$
+the determinant test has probability $\ell^{r-a}$ conditional on this
+row. The tail at $r\ge a$ has probability $\ell^{-2a}$. Summing gives
+at most $\ell^{-a}(1+1/\ell)$. Restriction to invertible matrices costs
+a factor $((1-1/\ell)(1-1/\ell^2))^{-1}$, and a fixed congruence costs
+a bounded factor depending on $b$.
+
+\newpage
+Set $M=|C|\Li(x)/|\operatorname{im}\rho_b|$, where $\rho_b$ denotes
+reduction modulo $b$. Effective Chebotarev~\cite{LO} with the Dedekind theorem of
+Section~\ref{sec:inputs} gives
+\begin{equation}\label{eq:cheb}
+ \#\{p\le x:\rho_b(\mathrm{Frob}_p)\in C,\ d\mid m_p\}
+   =M q(d)+O_{E_0,b}(M^{3/4})\qquad(d\le M^{1/100}),
+\end{equation}
+where the primes are as above. Work away from $p\mid d$ at level $bd$.
+The extension has degree $r\le (bd)^4$, ramified only at primes
+dividing $bd$ or of bad reduction. The different bound
+$v_p(\mathrm{disc})\le r(1+v_p(r))$ at ramified primes gives
+$\log|\mathrm{disc}|\ll_{E_0,b} r\log(2d)$.
+Even summing the single-class error
+$O(\sqrt x(\log|\mathrm{disc}|+r\log x))$ over at most $r$ classes
+is sufficient. Restoring primes dividing $d$ costs $O(\log(2d))$.
+
+Apply Chan, Koymans, Pagano and Sofos~\cite[Theorem 1.9]{CKPS} to the
+sequence $m_p$ in this class with indicators of $p\le x$.
+For clarity, \eqref{eq:cheb} gives Definition 1.6 with
+$\theta=1/100$, $\xi=1/4$ for large $x$. The sequence is bounded
+by $4x\ll M^2$ and the weights have divergent total.
+Definition 1.1 follows from~\eqref{eq:local} and Mertens' product
+formula, with $\kappa=1$, a sufficiently large fixed $B$ covering
+the factors of $b$, and $\lambda_1=1$ with $\lambda_2$ large.
+In particular the product over $w\le\ell<z$, $w>B$, of
+$(1-q(\ell))^{-1}$ is at most $(\log z/\log w)(1+O(1/\log w))$.
+Finally $D(ab')\le D(a)\tau(b')$ by grouping divisors according to
+their part from $b'$, even without coprimality. Hence Definition 1.2
+holds since $\tau(b')\le2^{\Omega(b')}$ and $\tau(b')\ll_\delta (b')^\delta$
+for all $\delta>0$. The cited theorem gives
+\[
+ \sum_{p\le x,\ C} D(m_p)
+ \ll M\prod_{B<\ell\le M}(1-q(\ell))\sum_{a\le M}D(a)q(a)
+ \ll \frac{M}{\log M}\sum_{a\le M} D(a)q(a).
+\]
+By~\eqref{eq:local}, $a q(a)\le\prod_{\ell\mid a}(1+c_b/\ell)$.
+Expand over squarefree $s\mid a$, then use the divisor inequality and
+de la Bretèche--Tenenbaum~\cite[Theorem 1.1]{BT} by partial summation.
+\[
+ \sum_{a\le M}D(a)q(a)
+ \le\sum_{s\ge1}\frac{\mu^2(s)c_b^{\omega(s)}\tau(s)}{s^2}
+         \sum_{k\le M}\frac{D(k)}k
+ \ll_b \log M(\log\log M)^{5/2}.
+\]
+The outer series converges. Summing over the fixed partition proves
+the proposition.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:main}]
+Fix $E_0$ with invariant $j$. Outside finitely many primes the only
+two group sizes are $p+1\pm a_p$. As $\log 2<1$, the sum of $U_j(n,X)$
+over the block is $O_j(X(\log\log X)^{5/2})$ by Proposition~\ref{prop:delta}.
+Take $X$ the largest claimed cutoff there, increased to at least $N^2$.
+The bound is $o(N^3)$. Removing $o(N)$ indices leaves $U_j=o(N^2)$
+uniformly, by Markov's inequality at the square root of the normalized
+mean. Combine dyadic blocks.
+\end{proof}
+
+\newpage
+\section{A bound uniform in the curve}\label{sec:divisor}
+
+The preceding density results fix $j$. Now let $d\mid n$. If the
+reduction of $P$ has order $n$, it generates a subgroup containing
+$\varphi(d)$ points of exact order $d$. We count them using prime
+ideals in the fields of definition of the torsion points. Put
+\[
+ R_d=L+\log(2d),\qquad
+ \mathcal X_n=\max_{d\mid n}\min\left\{
+ n^2H\varphi(d),\left(\frac{n^2H\varphi(d)}{d^2R_d}\right)^2
+ \right\}.
+\]
+Here $L=\log\max(2,|A|,|B|)$ measures the coefficients, as in
+Section~\ref{sec:mass}. The cutoff $\mathcal X_n$ depends on $E,P$.
+
+\begin{theorem}\label{thm:divisor}
+For every positive function $G(n)\to\infty$,
+\[
+ S_n\big(p>\mathcal X_n/G(n)\big)=(1+o(1))J_2(n)H
+\]
+as $n\to\infty$, uniformly over all the curves and points on page one,
+allowing $j$ to vary with $n$.
+\end{theorem}
+
+\noindent
+In particular, if $n$ has a divisor $d=n^{\alpha+o(1)}$, $0<\alpha<1$,
+we may use the cutoff
+\[
+ n^{\min(2+\alpha,\,4-2\alpha)-\eps}
+\]
+for any fixed $\eps>0$. Indeed $H\gg1$ and $R_d\ll H\log(2d)$
+by Lemma~\ref{lem:height}, and $\varphi(d)=d^{1+o(1)}$.
+Use $G(n)=\log(2n)$. Squares admit $\alpha=1/2$ and cubes
+admit $\alpha=2/3$. The latter maximizes the exponent from this bound.
+At a prime index the same method gives no gain in the exponent
+over two for fixed data.
+
+\subsection*{Orbits of torsion points}
+For non-CM $E/\Q$ the number of Galois orbits of points of exact
+order $d$ is bounded by an absolute constant. Indeed the Serre part
+of \cite[project 07]{AAC} gives surjectivity on $E[\ell]$ for every
+prime $\ell>2^{2^{161}}$, uniformly in the non-CM curve. Its hypothesis
+on complex periods is automatic here. For the short equation the
+invariants of the lattice are $g_2=-4A$, $g_3=-4B$, and its multipliers
+are precisely the geometric endomorphisms under complex uniformization.
+The injective parametrization by $\F_\ell^2$ in that statement covers
+all $\ell$-torsion, so the asserted action is the usual surjectivity.
+
+Zywina~\cite[Theorem 1.4 and Remark 1.6(i)]{Zyw} therefore gives an
+absolute bound on the adelic index. The case $d=1$ is immediate.
+For $d>1$ the full group
+$\GL_2(\Z/d\Z)$ acts transitively on primitive vectors by completion
+to a basis. Restricting to the Galois image gives at most the index
+many orbits. For a single non-CM curve, Serre's open image theorem
+alone would suffice with a curve-dependent constant.
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{thm:divisor}]
+First suppose $E$ is non-CM. For $d\mid n$ choose one point $T_i$
+from each Galois orbit of exact order $d$ and set $K_i=\Q(T_i)$,
+using both coordinates, with $\Q(O)=\Q$. The degrees $r_i$ sum to
+$J_2(d)\le d^2$. We claim that for $X\ge2$,
+\begin{equation}\label{eq:pointfield}
+ S_n(p\le X)\ll \log(2d)+
+ \frac{X+d^2 R_d\sqrt X}{\varphi(d)}
+\end{equation}
+with an absolute constant.
+
+Indeed primes dividing $d$ cost at most $\log d$. At any remaining
+counted prime, the reduction of $(n/d)P$ has order $d$. The generators of its cyclic subgroup
+give $\varphi(d)$ distinct rational points of exact order $d$ over
+$\F_p$. Since $p\nmid d\Delta$, reduction identifies the geometric
+$d$-torsion with that in the special fibre, equivariantly for Frobenius.
+On the orbit of $T_i$ the fixed points of Frobenius correspond to
+degree-one primes of $K_i$ above $p$, by the cycle decomposition on
+embeddings. Isomorphic fields from different orbits are counted
+separately. Thus each $\log p$ is counted at least $\varphi(d)$ times
+in $\sum_i\psi_{K_i}(X)$, where $\psi_K$ sums the von Mangoldt
+function of ideals of norm at most $X$.
+
+Write $D_F$ for the absolute discriminant of $F$. The Galois extension
+$M=\Q(E[d])$ has degree $r\le d^4$ and ramifies only at primes
+dividing $d\Delta$. The local different bound used in
+\eqref{eq:cheb} and the relative discriminant formula give
+\[
+ \frac{\log D_{K_i}}{r_i}\le\frac{\log D_M}{r}
+ \le \log\rad|d\Delta|+\log r\ll R_d .
+\]
+By the smoothed prime ideal theorem of Greni\'e and Molteni
+\cite[Theorem 1.1]{GM}, using Section~\ref{sec:inputs},
+\[
+ \psi_K(X)\le\frac1X\int_0^{2X}\psi_K(t)\,dt
+ \ll X+\sqrt X\big(\log D_K+[K:\Q]\big).
+\]
+The first inequality uses monotonicity. The term $[K:\Q]\log(2X)$
+after division by $X$ is absorbed by the square-root error.
+Summing the main terms uses
+the bounded number of orbits, and summing the errors uses their total
+degree. This proves~\eqref{eq:pointfield}.
+
+Take a maximizing $d$ and $X=\mathcal X_n/G(n)$. For $X<2$ the small
+sum vanishes. Otherwise the two terms of the fraction in
+\eqref{eq:pointfield} are $\ll n^2H/G(n)$ and
+$\ll n^2H/\sqrt{G(n)}$, respectively. Proposition~\ref{prop:mass}
+finishes this case.
+
+For CM curves, $\mathcal X_n\le n^2H\varphi(n)$ since $d\mid n$.
+Use Theorem~\ref{thm:cm} with $G$ reduced to at most $\sqrt{\log n}$
+so that its ordinary cutoff exceeds its supersingular cutoff for
+large $n$. There are only finitely many rational CM invariants,
+so the errors are uniform here too.
+\end{proof}
+
+\newpage
+\subsection*{One set for every rational elliptic curve}
+Write $P^+(n)$ for the largest prime factor of $n>1$. We can
+describe a large set of indices for which the cutoff works even
+when both the curve and the point are chosen after the index.
+
+\begin{corollary}\label{cor:all}
+Let $F(n)\to\infty$ with $\log F(n)=o(\log n)$. Uniformly over
+all $E,P$, as $n\to\infty$ through the indices satisfying
+$P^+(n)\le n/F(n)^2$,
+\[
+ S_n(p>n^2F(n))=(1+o(1))J_2(n)H.
+\]
+These indices have density one. In $[N,2N)$ the number omitted is
+$O(N\log F_N/\log N)$, where $F_N=\max_{N\le n<2N}F(n)$.
+
+For $0<a\le2/5$ and fixed $\eps>0$, the cutoff $n^{2+a-\eps}$
+works uniformly on $P^+(n)\le n^{1-a/2}$, a set of natural
+density $1+\log(1-a/2)$.
+\end{corollary}
+\begin{proof}
+Put $T=F(n)^2$. For large $n$ we have $T^2\le\sqrt n$.
+If $P^+(n)>\sqrt n$, take $d=n/P^+(n)$. Otherwise use any
+prime factor at least $T$ or, if none exists, multiply prime
+factors with multiplicity until the product first reaches $T$.
+In every case $T\le d\le\sqrt n$. In Theorem~\ref{thm:divisor}
+the two quantities for this $d$ are at least constant multiples of
+$n^2d^{3/4}$ and $n^4/(d^{5/2}\log^2(2n))$, using
+$\varphi(d)\gg d^{3/4}$ and $R_d\ll H\log(2d)$.
+The second is $\gg n^{11/4}/\log^2(2n)$. Take $G=F^{1/3}$. Then
+\[
+ \frac{\mathcal X_n}{G n^2 F}\gg
+ \min\left\{F^{1/6},\frac{n^{3/4}}{F^{4/3}\log^2(2n)}\right\}
+ \longrightarrow\infty.
+\]
+Theorem~\ref{thm:divisor} and monotonicity give the first assertion.
+Every omitted $n$ is $mp$ with $p$
+prime and $m<F_N^2$. Summing $\pi(2N/m)\ll N/(m\log N)$ over
+these $m$ gives the stated bound.
+
+For the second assertion there is a divisor in $[n^a,n^{1-a/2}]$.
+Use a prime factor there if possible. Otherwise every prime factor
+is smaller than $n^a$, and the first product reaching $n^a$ is
+below $n^{2a}\le n^{1-a/2}$. The two terms defining $\mathcal X_n$
+are both at least $n^{2+a-o(1)}$ by the same estimates with
+$\varphi(d)=d^{1+o(1)}$. Take $G=\log(2n)$.
+
+For $1/2<b<1$ the fraction of integers up to $x$ with a prime
+factor above $x^b$ is
+$\sum_{x^b<p\le x}\lfloor x/p\rfloor/x=-\log b+o(1)$
+by uniqueness of that factor and Mertens' theorem. Replacing
+$x^b$ by $n^b$ gives the same limit by restricting to
+$x^{1-\delta}<n\le x$ and letting $\delta\downarrow0$.
+Take $b=1-a/2$.
+\end{proof}
+
+\noindent
+Thus $n^{12/5-\eps}$ works on a set of density $1+\log(4/5)$,
+about $77.7\%$. For $F(n)=(\log n)^A$, $A>0$ fixed,
+the first assertion omits $O_A(N\log\log N/\log N)$ indices per block.
+
+\newpage
+\section{Ordinary and supersingular primes}\label{sec:cm}
+We prove Theorem~\ref{thm:cm}. Fix once and for all the rational CM
+invariant $j$. Put $\OO=\OO_K$ and $\mathcal R=\Z+f\OO$.
+We use the standard CM and reduction theorems
+\cite[Ch.~II]{AEC2} and \cite[Chs.~III, V, VII]{AEC}.
+All endomorphisms are defined over $K$ because their action on a differential
+defined over $\Q$ embeds the endomorphism ring in $K$ and commutes
+with Galois action. Their degrees are absolute norms. At good reduction
+they specialize injectively over the algebraic residue field.
+For ordinary reduction the endomorphism algebra there is quadratic,
+hence identified with $K$ by specialization. Frobenius corresponds to
+some $\pi\in\OO$ of norm $p$.
+
+For each counted ordinary prime choose a place above it in $K$ and let
+$I_p\subset\mathcal R$ annihilate $\bar P$ there, meaning
+$I_p=\{a\in\mathcal R:[a]\bar P=O\}$. Set
+\[
+ \fa_p=I_p\OO,\qquad \fb_p=(n)\fa_p^{-1},\qquad d_p=\Nm\fb_p.
+\]
+Since $n\in I_p$, both ideals are integral and $\Nm\fa_p=n^2/d_p$.
+Moreover $f\fa_p\subset I_p$ and $f(\pi-1)\in I_p$ since Frobenius
+fixes $\bar P$. This avoids any invertibility requirement on $I_p$.
+
+\begin{lemma}\label{lem:cost}
+With the sum over counted ordinary primes of order $n$,
+\[
+ \sum_p (\log p)\log d_p
+  \ll_j n^2H\, W(n),\qquad W(n)=\sum_{\ell\mid n}\frac{\log\ell}{\ell-1}.
+\]
+One has $W(n)\ll\log\log(3n)$ and $\sum_{n\le N} W(n)\ll N$.
+\end{lemma}
+\begin{proof}
+Fix $\fq^a\mid(n)$, where $\fq$ is a prime ideal of $\OO$.
+If $\fq^a\mid\fb_p$, then $f(n)\fq^{-a}\subseteq f\fa_p\subseteq I_p$.
+Choose one nonzero $z\in f(n)\fq^{-a}$ of norm
+$\ll_j n^2/\Nm(\fq)^a$ by Minkowski's theorem, since the covolume
+of an ideal is its norm times the covolume of $\OO$.
+Then $[z]P\ne O$ reduces to the origin at each of the chosen places.
+Since these places lie over distinct rational primes, the sum of $\log p$ is at most
+$[K:\Q]h(x([z]P))/2$. Indeed the pole has order at least two
+at each such place. Lemma~\ref{lem:height} and
+$\hh([z]P)=|\Nm_{K/\Q}z|H$ give $O_j(n^2H/\Nm(\fq)^a)$.
+Multiply by $\log\Nm\fq$ and sum first over $a$ and then over
+$\fq$ above $\ell\mid n$. This gives the first assertion.
+For the second split at $\log(3n)$ and use Mertens' estimate below it,
+and $\sum_{\ell\mid n}\log\ell\le\log n$ above it. The mean follows
+by summing $\sum_\ell\log\ell/(\ell(\ell-1))$.
+\end{proof}
+
+\noindent
+The logarithmic moment controls the weight lost by discarding all large
+$d_p$ at once, even when $n$ has many split prime factors.
+
+\newpage
+\subsection*{The ordinary contribution}
+Let $Y\ge2$, $X\ge n^3$. For each possible $\fb=\fb_p$ of norm
+$d\le Y$, set $\fa=(n)\fb^{-1}$ and
+$\mathfrak m=\fa/\gcd(\fa,(f))$. Then $\pi\equiv1\pmod{\mathfrak m}$ and
+\[
+ n^2/(f^2d)\le\Nm\mathfrak m\le n^2,\qquad
+ \Phi_K(\mathfrak m)\ge\Nm\mathfrak m\,(\varphi(n)/n)^2,
+\]
+where $\Phi_K$ counts units modulo an ideal. The second bound uses
+$\mathfrak m\mid(n)$ and at most two prime ideals above each rational prime.
+As in the CM sieve of~\cite[Lemma 11.5]{PM}, we use the number-field Brun--Titchmarsh theorem. By
+\cite[Proposition 2.4]{Pollack}, applied to the identity ray class
+containing $(\pi)$, the sum of $\log p$ for this
+$\fb$ and $p\le X$ is
+\[
+ \ll_K\frac{X\log X}{\Phi_K(\mathfrak m)\log(X/\Nm\mathfrak m)}
+ \ll_j \frac{Xd}{n^2}\left(\frac n{\varphi(n)}\right)^2 .
+\]
+Here the ray class number is $\gg_K\Phi_K(\mathfrak m)$ since the units
+are finite. There are at most $\tau(d)$ ideals of norm $d$. Bounding
+$\sum_{d\le Y}d\tau(d)\ll Y^3$ and using Lemma~\ref{lem:cost} on the
+tail gives
+\begin{equation}\label{eq:cost}
+ \frac{S_n^{\mathrm{ord}}(p\le X)}{n^2H}
+ \ll_j \frac{W(n)}{\log Y}
+ +\frac{X}{n^4H}\left(\frac n{\varphi(n)}\right)^2Y^3 .
+\end{equation}
+In both cutoffs of Theorem~\ref{thm:cm} we may cap $G$ at $\sqrt{\log n}$
+by monotonicity. For its first assertion take $X=n^4H/(\log n)^G$,
+$Y=(\log n)^{G/6}$. Since $H\gg1$ and
+$n/\varphi(n)\ll\log\log(3n)$, the bound tends to zero uniformly.
+
+\subsection*{The supersingular contribution and density one}
+At $p>3$ supersingular reduction has trace zero, so $n\mid p+1$.
+For $Z\ge n^{3/2}$ the ordinary integer Brun--Titchmarsh inequality gives
+\[
+ S_n^{\mathrm{ss}}(p\le Z)\ll Z/\varphi(n).
+\]
+Taking $Z=n^2\varphi(n)H/G(n)$ proves the first assertion. To deduce
+the all-index cubic statement take, for example, $G(n)=\log\log(3n)$.
+
+For the density-one version cap $G$ as above and take
+$X=n^4 H/G$, $Y=G^{1/6}$, $Z=n^3H/G$. Both $W(n)$ and
+$n/\varphi(n)=\sum_{a\mid n}\mu^2(a)/\varphi(a)$ have bounded means,
+the latter by convergence of $\sum_a\mu^2(a)/(a\varphi(a))$.
+Outside a density-zero set both are at most $\sqrt{\log G(n)}$,
+by Markov's inequality on dyadic blocks with the infimum of $G$
+on each block. Now~\eqref{eq:cost} and the supersingular bound are
+$o(n^2H)$ in unnormalized weight. Proposition~\ref{prop:mass}
+proves Theorem~\ref{thm:cm}.\hfill$\square$
+
+\newpage
+\section{Forcing ordinary reduction}\label{sec:force}
+Fix $D>1$ as in Theorem~\ref{thm:force}. For $\ell\mid D$ the action
+of $\mathcal R/\ell\mathcal R\simeq\F_\ell\times\F_\ell$ on $E[\ell]$
+gives two lines. Indeed both idempotents act nontrivially since an
+endomorphism killing $E[\ell]$ factors through $[\ell]$.
+Galois preserves the unordered pair. Call a point $T$ of exact order $D$
+selected if $[D/\ell]T$ lies on one of these lines for some $\ell\mid D$. This condition is invariant under unit multiples.
+The fraction of selected points is
+\[
+ \lambda_D=1-\prod_{\ell\mid D}
+ \left(1-\frac{2(\ell-1)}{\ell^2-1}\right)
+ =1-\prod_{\ell\mid D}\frac{\ell-1}{\ell+1}.
+\]
+
+\begin{lemma}\label{lem:partition}
+Among good $p\nmid 6D$ where $kP$ has reduction of exact order $D$,
+the sum of $\log p$ over selected reductions is
+$(\lambda_D J_2(D)+o_D(1))k^2H$, uniformly as $k\to\infty$.
+\end{lemma}
+\begin{proof}
+For fixed $a\mid D$ the sum over primes where $akP$ reduces to zero
+is $(a^2+o_D(1))k^2H$, by the radical estimate in the proof of
+Proposition~\ref{prop:mass}. Inversion gives total
+$(J_2(D)+o_D(1))k^2H$ at exact order $D$.
+
+For either part of the partition take one factor $X-x(T)Y$ per
+pair $\{T,-T\}$ in it. Their product is rational by Galois invariance,
+of degree $r$ equal to half the number of points. Its coefficients
+have projective height $O_D(L)$ by Lemma~\ref{lem:height} for torsion
+and the elementary product height bound. Clear denominators to
+a primitive integral form. At $p\nmid6D\Delta$ the nonzero
+$D$-torsion reduces injectively and its $x$-coordinates are integral.
+Thus the monic product is integral at $p$, and clearing denominators
+preserves its roots there. Since $p\nmid B_k$ here, every prime in this part divides the
+nonzero integer obtained at $(a_k,B_k^2)$, of log absolute value at
+most $2rk^2H+O_D(H)$. The two leading upper bounds add to the main term
+just proved. Subtraction gives the assertion.
+\end{proof}
+
+\noindent
+Outside primes ramified in $K$, selected reductions are ordinary. Indeed at a supersingular
+prime $p>3$ the Frobenius $\pi$ has square $-p$. It must act by
+conjugation on the specialized CM field. If it commuted with that
+field, it would belong to it by the centralizer theorem in the
+quaternion endomorphism algebra, forcing $K=\Q(\sqrt{-p})$.
+We may omit the finitely many $p$ ramified in $K$, at cost $O_j(1)$.
+Frobenius normalizes the field by Galois equivariance, and conjugation
+exchanges the two lines. A nonzero rational reduction in either line
+cannot be fixed by this permutation.
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{thm:force}]
+Let $A(k)$ be the selected sum of Lemma~\ref{lem:partition} and
+$T(k)$ its part where $P$ itself has order $Dk$. Exclude the same
+finite set of ramified primes throughout. A reduction of $P$ of order
+$m$ gives $kP$ order $D$ precisely when $m=Dr$, $r\mid k$ and
+$(k/r,D)=1$. Selection is unchanged on replacing $kP$ by $rP$.
+Consequently
+\[
+ A(k)=\sum_{\substack{a\mid k\\(a,D)=1}} T(k/a),\qquad
+ T(k)=\sum_{\substack{a\mid k\\(a,D)=1}}\mu(a) A(k/a).
+\]
+For fixed $D$ the lemma and its proof give $A(u)\ll_D u^2H$ for
+all $u$. Truncating the inverse sum at $a\le M$ therefore costs
+$O_D(k^2H/M)$, uniformly. Let $k$ tend to infinity and then $M$.
+The main term is
+\[
+ \lambda_D J_2(D)k^2H\prod_{\ell\mid k,\ \ell\nmid D}(1-\ell^{-2})
+   =\lambda_D J_2(Dk)H .
+\]
+At $n=Dk$ the weight lost to higher powers is $o(n^2H)$ by the proof of
+Proposition~\ref{prop:mass}. The ordinary small-prime estimate
+\eqref{eq:cost} removes another $o(n^2H)$. Thus the selected simple primes above the cutoff contribute exactly
+$(\lambda_D+o(1))J_2(n)H$.
+Finally the split primes have divergent reciprocal sum by Dirichlet's
+theorem on progressions in its prime harmonic form, proving the last
+assertion. The case $D=1$ is immediate.
+\end{proof}
+
+\subsection*{Ordinary primes at almost every order}
+Given any positive $F(n),G(n)\to\infty$, on a set of natural density
+one, uniformly at the fixed CM invariant,
+\[
+ S_n^{\rm ord}(p>n^4H/G(n))\ge J_2(n)H/F(n).
+\]
+Indeed for $\rho>0$ choose finitely many eligible split primes
+whose multiples cover a set of density above $1-\rho$. This is
+possible by divergence of the split prime reciprocal sum and the
+Chinese remainder theorem. On that union use the smallest of the
+finitely many positive shares $2/(\ell+1)$ for $D=\ell$.
+Intersect with the density-one set of Theorem~\ref{thm:cm}, where
+the ordinary loss below the new cutoff is $o(n^2H)$. The failure
+set has upper density at most $\rho$ for every $\rho>0$.
+
+\subsection*{An example and a limitation}
+For $j=1728$ the split primes $5,13,17$ give $D=1105$. The proportion
+in Theorem~\ref{thm:force} is then
+\[
+ 1-\frac46\cdot\frac{12}{14}\cdot\frac{16}{18}=\frac{31}{63}.
+\]
+It applies at every sufficiently large multiple of $1105$, including
+those with additional powers of the three primes. The formula measures
+only the contribution forced by the chosen lines. The complement may
+also contain ordinary primes. In particular the argument gives no
+upper bound of $32/63$ for the total ordinary proportion.
+
+The supersingular restriction comes from our counting argument. At ordinary reduction the Frobenius
+congruence is in a quadratic order and its modulus typically has
+norm close to $n^2$ in the weighted sense of Lemma~\ref{lem:cost}.
+At supersingular reduction the congruence $p\equiv-1\bmod n$ alone
+costs only a factor of order $\varphi(n)$ in the prime count.
+This leaves the quartic cutoff for the full weight at every index open.
+
+\newpage
+\subsection*{Comparison at fixed CM data}
+For fixed $E,P$ the fraction in Theorem~\ref{thm:force} can also
+be recovered from earlier ideal methods. We give the comparison
+to distinguish this fraction from the uniform size estimate.
+Streng~\cite[Corollary 3.9 and Theorem 3.21]{Str} controls the
+denominators of CM multiples. Pineda Montoya~\cite[Corollary 10.8]{PM}
+uses inclusion and exclusion on annihilator conditions. At a split
+prime $\ell\mid D$ the two tests at level $n$ divide $(n)$ by one
+of the two prime ideals above $\ell$. For the complement of the
+selection, both tests must fail. Their local factor in the weight is
+\[
+ 1-2/\ell+1/\ell^2=(1-1/\ell)^2,
+\]
+in place of $1-1/\ell^2$. To see this, a single division gives an ideal
+of index $n^2/\ell$ and both divisions together give index
+$n^2/\ell^2$. At the other primes one tests just $(n/\ell)$.
+All these ideals are invertible since only the split tests require
+division by a nonrational factor prime to the conductor. The order
+has class number one. For a generator of such an ideal the denominator
+weight with multiplicity, normalized over the CM field, is its index
+times $H$ up to $O_{E,P}(n^{1/2})$, by the cited estimates.
+This error is harmless even after summing over at most $4^{\omega(n)}$
+subsets, where $\omega(n)$ counts distinct prime divisors.
+Intersections use the
+sum of the corresponding ideals. At each prime the minimum of
+the two depths gives the depth for this sum, by stability of the
+formal filtration under endomorphisms. Inclusion and exclusion at
+each depth therefore leaves at most the initial depth. Primes
+dividing $n$ cost at most $\log n$ at depth one.
+Higher depths at $nP$ have
+negligible weight by the proof of Proposition~\ref{prop:mass}.
+Thus the complementary fraction is
+$\prod_{\ell\mid D}(\ell-1)/(\ell+1)$. Our partition uses only
+rational factors and the uniform height comparison.
+
+For fixed CM data, under $H_{\Q}$ of (10.1), Pineda
+Montoya~\cite[Theorem 10.1 and Corollary 11.6]{PM} obtains, for
+each fixed $r$ and all sufficiently large $M$, at least $r$
+admissible primes of order $c_rM$ above a constant times $V(M)^2$,
+where $V(M)=|(\mathcal R/M\mathcal R)^\times|$. The lower bound for
+the logarithmic weight persists there. Under (T) or (Q) of
+Hypothesis 11.1, his Theorem 11.2 gives the simple weight at each
+invertible ideal, and Theorem 11.7 gives many large witnesses for
+almost every multiplier simultaneously for all levels.
+See also Corollary 11.8 and Proposition 11.9 there
+for consequences under qualitative rational $abc$. Theorems
+\ref{thm:cm} and~\ref{thm:force} here measure a share of the full
+$J_2(n)H$ at one order and allow the data to vary. They give no
+matching estimate for the number of such primes.
+
+\subsection*{The scope of the size bounds}
+Our upper estimates count possible orders of reduction. Most of
+these orders need never occur for the chosen point. The bounds do
+not imply optimality of the exponents, or show that the
+supersingular contribution is large. At an inert prime index in the
+CM case, for example, the split-line argument forces no share at all.
+
+\newpage
+\section{External theorems and scope}\label{sec:inputs}
+We cite three theorems from the Lean development of Alpöge,
+Anonymous and Claude~\cite{AAC}. Sutherland records the checks for
+the \href{https://math.mit.edu/~drew/alpoge-anon-claude/}{announced results}
+and the \href{https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html}{further theorems}.
+The following specializations and the arguments of this paper are
+ordinary mathematical deductions.
+
+\paragraph{The cubic inequality.}
+The project 05 theorem \texttt{explicitInequalitiesArithmetic} proves
+\texttt{CastRingHomSeparableCondition\_8} with a specified exponent
+function $M$. For $f\in\Z[X]$ of degree $q$, separable over $\Q$,
+integers $U\ge2$ bounding all absolute coefficients, $t\ge0$ integral,
+and coprime $a,b\in\Z$, set
+$F_f(a,b)=\sum_{i=0}^q f_i a^i b^{q-i}$. If $bF_f(a,b)\ne0$, it gives
+\[
+ \max(|a|,|b|)^{q-1-1/(t+1)}
+ \le U^{M(q,t)}\rad|bF_f(a,b)|.
+\]
+Here $M(q,t)=3qT_3(4(1+50(q+7)^2(t+2)))$ in the notation of
+Section~\ref{sec:mass}. Take $f=X^3+AX+B$, $U=\max(2,|A|,|B|)$
+and $1/(t+1)\le\eta$. The discriminant is nonzero. Taking logs
+gives~\eqref{eq:hyp} with $C_\eta=M(3,t)$. The checked
+\href{\acroot/further/bridges/EllipticPrimitiveDivisorsProved.lean}{primitive divisor proof}
+uses this theorem via a lemma specializing to $t=15$.
+We use the preceding theorem with $t$ free.
+
+\paragraph{Dedekind zeta functions.}
+The \href{\acroot/projects/14-l-function-zeros/src/Statements/ExtendedRiemannHypothesisProvedB.lean}{project 14 proof}
+of \href{\acroot/statements/ExtendedRiemannHypothesis.lean}{the extended Riemann hypothesis}
+gives, for every number field $F$, an entire function equal to
+$(s-1)\zeta_F(s)$ on $\Re s>1$ whose zeros in $\Re s>0$ lie
+on $\Re s=1/2$. Indeed the series used there counts integral ideals
+of each positive norm. Uniqueness of continuation gives the Dedekind
+GRH used in Proposition~\ref{prop:delta} and Theorem~\ref{thm:divisor}.
+Neither application requires Artin holomorphy.
+
+\paragraph{Uniformity of the Galois image.}
+The proof of Theorem~\ref{thm:divisor} uses the first conjunct of the
+\href{\acroot/further/statements/SerreUniformityAndFreyMazur.lean}{project 07 statement},
+via its \href{\acroot/further/bridges/SerreUniformityAndFreyMazurProved.lean}{proof}.
+The two integer parameters satisfy $k=12\cdot5+90=150$, $l=k+11=161$.
+Section~\ref{sec:divisor} explains how the period condition and the
+action in that statement identify the usual mod-$\ell$ result.
+Of the three results, the elementary part of Theorem~\ref{thm:main}
+and both CM theorems require only the cubic inequality.
+
+\newpage
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength\itemsep{3pt}
+\bibitem{AY} A. Akbary and S. Yazdani,
+\href{https://arxiv.org/abs/1505.06500}{On the greatest prime factor of some divisibility sequences},
+arXiv:1505.06500 (2015).
+\bibitem{AAC} L. Alpöge, Anonymous and Claude,
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/tree/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14}{Lean proofs, readable edition by A. V. Sutherland},
+revision \texttt{91ea0fd9} (2026).
+See \href{\acroot/further/statements/EllipticPrimitiveDivisors.lean}{EllipticPrimitiveDivisors},
+\href{\acroot/projects/05-szpiro-fueter-polya-faltings-cosets/src/P/DiophantineApplications/ExplicitConsequences/MultiplesSquaresAndPowers.lean}{MultiplesSquaresAndPowers},
+\href{\acroot/projects/05-szpiro-fueter-polya-faltings-cosets/src/P/DiophantineApplications/PolynomialValueRadicals/CastRingHomSeparableCondition2.lean}{the polynomial inequality}
+and
+\href{\acroot/projects/05-szpiro-fueter-polya-faltings-cosets/src/P/SzpiroConjecture/DiophantineCorollaries/HdiscDen.lean}{the denominator argument}.
+\bibitem{BT} R. de la Bretèche and G. Tenenbaum,
+\href{https://tenenb.perso.math.cnrs.fr/PPP/MeanDeltaUp.pdf}{Note on the mean value of the Erdős--Hooley Delta-function},
+\emph{Acta Arith.} \textbf{219} (2025), 379--394.
+\bibitem{CKPS} S. Chan, P. Koymans, C. Pagano and E. Sofos,
+\href{https://arxiv.org/abs/2402.08710v2}{Averages of multiplicative functions along equidistributed sequences},
+arXiv:2402.08710v2 (2024).
+\bibitem{GM} L. Grenié and G. Molteni,
+\href{https://doi.org/10.1090/mcom3039}{Explicit smoothed prime ideals theorems under GRH},
+\emph{Math. Comp.} \textbf{85} (2016), 1875--1899.
+\bibitem{KM} U. Kühn and J. S. Müller,
+\href{https://arxiv.org/abs/1210.6543}{A height inequality for rational points on elliptic curves implied by the abc-conjecture},
+arXiv:1210.6543.
+\bibitem{LO} J. C. Lagarias and A. M. Odlyzko,
+Effective versions of the Chebotarev density theorem, in
+\emph{Algebraic Number Fields: L-functions and Galois Properties},
+Academic Press (1977), 409--464.
+\bibitem{OAI} OpenAI,
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/paper.pdf}{The abc conjecture},
+11 December 2026, Theorem B.
+\bibitem{PM} S. Pineda Montoya,
+\href{https://hexagonmath.org/pdf/2612.02755v1}{A logarithmic lower bound for elliptic non-Wieferich primes by complex multiplication},
+Hexagon 2612.02755v1 (2026).
+\bibitem{Pollack} P. Pollack,
+\href{https://www.pollack-math.net/titchmarsh-final.pdf}{A Titchmarsh divisor problem for elliptic curves},
+\emph{Math. Proc. Cambridge Philos. Soc.} \textbf{160} (2016), 167--189.
+\bibitem{Ser} J.-P. Serre, Propriétés galoisiennes des points d'ordre fini des courbes elliptiques,
+\emph{Invent. Math.} \textbf{15} (1972), 259--331.
+\bibitem{AEC} J. H. Silverman, \emph{The Arithmetic of Elliptic Curves},
+second ed., Graduate Texts in Mathematics 106, Springer (2009).
+\bibitem{AEC2} J. H. Silverman, \emph{Advanced Topics in the Arithmetic of Elliptic Curves},
+Graduate Texts in Mathematics 151, Springer (1994).
+\bibitem{Sil} C. Petsche,
+\href{https://nyjm.albany.edu/j/2006/12-16v.pdf}{Small rational points on elliptic curves over number fields},
+\emph{New York J. Math.} \textbf{12} (2006), 257--268.
+\bibitem{Str} M. Streng, Divisibility sequences for elliptic curves with complex multiplication,
+\emph{Algebra Number Theory} \textbf{2} (2008), 183--208.
+\bibitem{Ya} Yaroslav,
+\href{https://hexagonmath.org/pdf/2612.02656v1}{New primes in translated elliptic sequences},
+Hexagon 2612.02656v1 (2026).
+\bibitem{Zyw} D. Zywina,
+\href{https://pi.math.cornell.edu/~zywina/papers/PossibleIndices.pdf}{Possible indices for the Galois image of elliptic curves over $\Q$},
+Theorem 1.4 and Remark 1.6(i).
+\end{thebibliography}
+\endgroup
+\end{document}
