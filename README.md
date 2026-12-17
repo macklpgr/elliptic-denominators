@@ -1,6 +1,6 @@
 # Large simple primes in elliptic denominators
 
-Mack Grenfell · 16 December 2026 · [Paper](paper/main.pdf) · [TeX](paper/main.tex) · [External theorem audit](INPUTS.md)
+Mack Grenfell · 16 December 2026 · [Paper](paper/main.pdf) · [TeX](paper/main.tex) · [External theorem audit](INPUTS.md) · [Citation](#citation)
 
 **Status.** This preprint uses three recent theorems of Alpöge, Anonymous and Claude. Section 8 specifies the translations. With those theorems cited, there is no outstanding conjectural hypothesis in the statements. The deductions in this preprint are mathematical proofs written in prose. They have no Lean certification.
 
@@ -29,3 +29,15 @@ The offline script checks the SHA-256 manifest, runs the finite tests and makes 
 The reference build used pdfTeX 1.40.29 from TeX Live 2026 with standard AMS, Palatino, Helvetica, microtype, booktabs, geometry, fancyhdr, xcolor and hyperref packages. The [finite tests](checks/check.py) check 21,270 matrices for determinant counts, 13,830 matrices for fixed primitive vectors and transitivity, 29,999 indices for divisor ranges, the fixed-line examples and 193 reductions of (2,2) on y² = x³ − 2x. The two matrix tests have overlapping inputs.
 
 The [optional export trace](INPUTS.md) requires an external file and zstd. The finite tests do not prove asymptotic estimates. The trace checks references in an export and relies on the independent MIT checks for kernel verification.
+
+## Citation
+
+[Mack Grenfell](https://orcid.org/0009-0009-6690-5121) (contributor). *Large simple primes in elliptic denominators*. Preprint, 2026. [hexagon:2612.03156v1](https://hexagonmath.org/2612.03156v1).
+
+The text is primarily AI-generated. The [citation file](CITATION.cff) lists names for contributor credit only.
+
+[GitHub v1](https://github.com/macklpgr/elliptic-denominators/releases/tag/v1) · [Source and checks at `735041e72b9b`](https://github.com/macklpgr/elliptic-denominators/tree/735041e72b9ba78cdde65465da91765c620a4430) · [Original release PDF](https://github.com/macklpgr/elliptic-denominators/releases/download/v1/elliptic-denominators.pdf)
+
+SHA-256 of the release PDF
+
+`10b6b11c328dae059bc12993591d0469efa86c05071245121e5683847849e79b`
